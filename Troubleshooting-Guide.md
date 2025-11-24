@@ -426,7 +426,7 @@ docker logs advantech-yolo-vision
 # Check system resources
 df -h  # Disk space
 free -h  # Memory
-nvidia-smi  # GPU status
+jtop  # GPU status
 
 # Ensure sufficient resources
 # Minimum: 10GB disk space, 4GB free RAM
@@ -543,7 +543,7 @@ docker exec advantech-yolo-vision df -h
 **For GPU memory:**
 ```bash
 # Check GPU memory
-nvidia-smi
+jtop  # GPU status
 
 # Clear GPU cache (inside container)
 docker exec advantech-yolo-vision python3 -c "import torch; torch.cuda.empty_cache()"
@@ -728,7 +728,7 @@ NVIDIA Container Toolkit not installed or configured.
 **Complete Installation:**
 ```bash
 # Step 1: Verify NVIDIA drivers on host
-nvidia-smi
+jtop # GPU status
 
 # Step 2: Add NVIDIA repository
 distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
@@ -763,8 +763,8 @@ docker run --rm --gpus all nvidia/cuda:11.4.3-base-ubuntu20.04 nvidia-smi
 
 **Symptoms:**
 ```bash
-$ docker exec advantech-yolo-vision nvidia-smi
-nvidia-smi: command not found
+$ docker exec advantech-yolo-vision ./wise-bench.sh
+CUDA: not found
 ```
 
 **Root Cause:**  
@@ -799,7 +799,7 @@ docker compose down
 docker compose up -d
 
 # Verify GPU inside container
-docker exec advantech-yolo-vision nvidia-smi
+docker exec advantech-yolo-vision ./wise-bench.sh
 ```
 
 **For persistent issues**: Consult [NVIDIA Runtime Configuration](https://github.com/NVIDIA/nvidia-container-toolkit#docker-engine-setup)
@@ -857,7 +857,7 @@ Model or batch size too large for available GPU memory.
 **Solutions:**
 ```bash
 # Check GPU memory usage
-nvidia-smi
+jtop  # GPU status
 
 # Solution 1: Clear GPU cache
 docker exec advantech-yolo-vision python3 -c "
@@ -1545,7 +1545,7 @@ docker --version >> debug_info.txt
 docker compose version >> debug_info.txt
 
 echo -e "\n=== NVIDIA Driver ===" >> debug_info.txt
-nvidia-smi >> debug_info.txt
+jtop  # GPU status  >> debug_info.txt
 
 echo -e "\n=== CUDA Version ===" >> debug_info.txt
 nvcc --version >> debug_info.txt
@@ -1583,7 +1583,7 @@ else
 fi
 
 # Check GPU access
-if docker exec advantech-yolo-vision nvidia-smi >/dev/null 2>&1; then
+if docker exec advantech-yolo-vision jtop >/dev/null 2>&1; then
     echo "✓ GPU access working"
 else
     echo "✗ GPU access failed"
