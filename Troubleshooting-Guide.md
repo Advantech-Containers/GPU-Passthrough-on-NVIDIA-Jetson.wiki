@@ -1732,5 +1732,5 @@ docker save advantech-yolo-vision:backup > container_backup.tar
 ---
 
 **Document Version:** 2.0  
-**Last Updated:** May 2025  
+**Last Updated:** Nov 2025  
 **Maintained by:** Advantech Center of Excellence
