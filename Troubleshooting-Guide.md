@@ -708,7 +708,7 @@ docker exec advantech-yolo-vision apt-get install -y \
 > - **[NVIDIA JetPack Documentation](https://developer.nvidia.com/embedded/jetpack)**
 > - **[NVIDIA Developer Forums](https://forums.developer.nvidia.com/)**
 > - **[NVIDIA Container Toolkit GitHub](https://github.com/NVIDIA/nvidia-container-toolkit)**
-> - **[NVIDIA Jetson Forums](https://forums.developer.nvidia.com/c/agx-autonomous-machines/jetson-embedded-systems/)**
+> - **[NVIDIA Jetson Forums](https://forums.developer.nvidia.com/c/robotics-edge-computing/jetson-embedded-systems/70)**
 > 
 > Advantech is not responsible for NVIDIA driver installation, GPU configuration, or CUDA compatibility issues. Please contact NVIDIA support for GPU-specific problems.
 
