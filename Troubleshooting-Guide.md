@@ -1654,7 +1654,6 @@ This container integrates multiple third-party software components. For issues s
 
 **Contact Channels:**
 - **GitHub Issues**: [Report Container Issues](https://github.com/Advantech-EdgeSync-Containers/Advantech-YOLO-Vision-Applications/issues)
-- **Email**: samir.singh@advantech.com
 - **Documentation**: [Project Wiki](https://github.com/Advantech-EdgeSync-Containers/Advantech-YOLO-Vision-Applications)
 
 **Before Contacting Support:**
@@ -1690,7 +1689,6 @@ If you've tried the solutions above and still have issues:
 
 4. **Contact Support:**
    - **GitHub Issues**: [Report Issue](https://github.com/Advantech-EdgeSync-Containers/Advantech-YOLO-Vision-Applications/issues)
-   - **Email**: samir.singh@advantech.com
    - Include: debug_info.txt, container.log, health check output
 
 ---
