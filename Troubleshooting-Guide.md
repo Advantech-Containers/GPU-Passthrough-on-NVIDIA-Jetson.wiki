@@ -211,7 +211,7 @@ sudo systemctl status containerd
 sudo systemctl restart containerd
 ```
 
-**For persistent issues**: See [Docker Service Troubleshooting](https://docs.docker.com/config/daemon/troubleshoot/)
+**For persistent issues**: See [Docker Service Troubleshooting](https://docs.docker.com/engine/daemon/troubleshoot/)
 
 ### Issue 1.3: Docker Daemon Configuration Issues
 
@@ -887,8 +887,8 @@ docker restart advantech-yolo-vision
 **For advanced memory management**: See [PyTorch CUDA Semantics](https://pytorch.org/docs/stable/notes/cuda.html)
 
 **NVIDIA Support Resources**:
-- **JetPack Issues**: [NVIDIA Jetson Forums](https://forums.developer.nvidia.com/c/agx-autonomous-machines/jetson-embedded-systems/)
-- **CUDA Issues**: [NVIDIA CUDA Forums](https://forums.developer.nvidia.com/c/gpu-graphics/cuda/)
+- **JetPack Issues**: [NVIDIA Jetson Forums](https://forums.developer.nvidia.com/c/agx-autonomous-machines/jetson-embedded-systems/70/)
+- **CUDA Issues**: [NVIDIA CUDA Forums](https://forums.developer.nvidia.com/c/gpu-graphics/cuda/206/)
 - **Container Toolkit Issues**: [GitHub Issues](https://github.com/NVIDIA/nvidia-container-toolkit/issues)
 
 ---
@@ -1626,8 +1626,8 @@ This container integrates multiple third-party software components. For issues s
 | **Docker Engine** | Docker, Inc. | [Docker Docs](https://docs.docker.com/) • [Forums](https://forums.docker.com/) • [GitHub](https://github.com/docker/docker-ce/issues) |
 | **Docker Compose** | Docker, Inc. | [Compose Docs](https://docs.docker.com/compose/) • [GitHub](https://github.com/docker/compose/issues) |
 | **NVIDIA Container Toolkit** | NVIDIA Corp. | [Toolkit Docs](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/) • [GitHub](https://github.com/NVIDIA/nvidia-container-toolkit) |
-| **CUDA** | NVIDIA Corp. | [CUDA Docs](https://docs.nvidia.com/cuda/) • [Forums](https://forums.developer.nvidia.com/c/gpu-graphics/cuda/) |
-| **JetPack SDK** | NVIDIA Corp. | [JetPack Docs](https://developer.nvidia.com/embedded/jetpack) • [Forums](https://forums.developer.nvidia.com/c/agx-autonomous-machines/jetson-embedded-systems/) |
+| **CUDA** | NVIDIA Corp. | [CUDA Docs](https://docs.nvidia.com/cuda/) • [Forums](https://forums.developer.nvidia.com/c/gpu-graphics/cuda/206/) |
+| **JetPack SDK** | NVIDIA Corp. | [JetPack Docs](https://developer.nvidia.com/embedded/jetpack) • [Forums](https://forums.developer.nvidia.com/c/agx-autonomous-machines/jetson-embedded-systems/70/) |
 | **GStreamer** | GStreamer Project | [GStreamer Docs](https://gstreamer.freedesktop.org/documentation/) • [Mailing Lists](https://gstreamer.freedesktop.org/lists/) |
 | **PyTorch** | Meta/PyTorch Foundation | [PyTorch Docs](https://pytorch.org/docs/) • [Forums](https://discuss.pytorch.org/) |
 | **Ultralytics YOLO** | Ultralytics | [Ultralytics Docs](https://docs.ultralytics.com/) • [GitHub](https://github.com/ultralytics/ultralytics/issues) |
