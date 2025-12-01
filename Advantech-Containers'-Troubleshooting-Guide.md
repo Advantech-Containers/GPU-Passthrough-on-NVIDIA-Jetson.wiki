@@ -323,7 +323,7 @@ sudo apt-get install -y x11-xserver-utils
 xhost +local:docker
 
 # Create X authentication file
-rm -f /tmp/.docker.xauth
+rm -rf /tmp/.docker.xauth
 touch /tmp/.docker.xauth
 xauth nlist $DISPLAY | sed -e 's/^..../ffff/' | xauth -f /tmp/.docker.xauth nmerge -
 chmod 644 /tmp/.docker.xauth
