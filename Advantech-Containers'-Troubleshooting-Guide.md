@@ -45,6 +45,7 @@ This comprehensive guide addresses common issues encountered when building, depl
    - [Issue 8.2: Memory Leaks During Long Processing](#issue-82-memory-leaks-during-long-processing)
    - [Issue 8.3: CPU Bottleneck](#issue-83-cpu-bottleneck)
    - [Issue 8.4: Disk I/O Bottleneck](#issue-84-disk-io-bottleneck)
+   - [Issue 8.5: Memory Exhaustion](#issue-85-memory-exhaustion)
 9. [Network and Connectivity Issues](#9-network-and-connectivity-issues)
    - [Issue 9.1: Container Cannot Access Internet](#issue-91-container-cannot-access-internet)
    - [Issue 9.2: Slow Download Speeds](#issue-92-slow-download-speeds)
@@ -1335,6 +1336,42 @@ volumes:
 # Process in RAM if possible
 tmpfs:
   - /tmp:size=2G
+```
+### Issue 8.5: Memory Exhaustion
+**Symptoms:**
+```bash
+System freezes or becomes unresponsive during inference with Out of memory errors 
+```
+
+**Root Cause:**  
+Insufficient swap space configured for handling memory spikes during intensive processing.
+**Solution:**
+```bash
+
+# Check current swap status
+free -h
+swapon --show
+
+# Create 64GB swap file
+sudo swapoff -a  # Disable existing swap
+sudo fallocate -l 64G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+
+# Verify swap is active
+swapon --show
+free -h
+
+# Make swap permanent across reboots
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+
+# Optimize swap behavior for better performance
+sudo sysctl vm.swappiness=10
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
+
+# Restart Docker to apply changes
+sudo systemctl restart docker
 ```
 
 ---
