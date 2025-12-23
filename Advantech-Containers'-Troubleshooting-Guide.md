@@ -751,7 +751,7 @@ sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 
 # Step 7: Verify installation
-docker run --rm --gpus all nvidia/cuda:11.4.3-base-ubuntu20.04 nvidia-smi
+docker info | grep -i nvidia
 ```
 
 **Additional Resources**:
