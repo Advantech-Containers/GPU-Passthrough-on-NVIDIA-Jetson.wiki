@@ -46,6 +46,7 @@ This comprehensive guide addresses common issues encountered when building, depl
    - [Issue 8.3: CPU Bottleneck](#issue-83-cpu-bottleneck)
    - [Issue 8.4: Disk I/O Bottleneck](#issue-84-disk-io-bottleneck)
    - [Issue 8.5: Memory Exhaustion](#issue-85-memory-exhaustion)
+   - [Issue 8.6: Ollama Model Unloaded After Idle Period](#issue-86-ollama-model-unloaded-after-idle-period)
 9. [Network and Connectivity Issues](#9-network-and-connectivity-issues)
    - [Issue 9.1: Container Cannot Access Internet](#issue-91-container-cannot-access-internet)
    - [Issue 9.2: Slow Download Speeds](#issue-92-slow-download-speeds)
@@ -1373,7 +1374,39 @@ echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
 # Restart Docker to apply changes
 sudo systemctl restart docker
 ```
+### Issue 8.6: Ollama Model Unloaded After Idle Period
 
+**Symptoms:**
+```bash
+Model reloading on every request after idle time
+```
+
+**Root Cause:**  
+Ollama unloads models after idle timeout (default: 5 minutes).
+
+**Reference**: [Ollama FAQ](https://docs.ollama.com/faq#how-do-i-keep-a-model-loaded-in-memory-or-make-it-unload-immediately)
+
+**Solutions:**
+```bash
+# Keep model loaded indefinitely
+curl http://localhost:11434/api/generate -d '{"model": "llama3", "keep_alive": -1}'
+
+# Or set timeout (e.g., 1 hour)
+curl http://localhost:11434/api/generate -d '{"model": "llama3", "keep_alive": "1h"}'
+
+# Or set via environment variable
+export OLLAMA_KEEP_ALIVE=-1
+
+# For Docker, add to docker-compose.yml:
+environment:
+  - OLLAMA_KEEP_ALIVE=-1
+```
+
+**Verification:**
+```bash
+# Check loaded models
+ollama ps
+```
 ---
 
 ## 9. Network and Connectivity Issues
